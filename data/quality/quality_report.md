@@ -16,7 +16,7 @@ Latest check: 2026-11-28
 | google_flights | invalid_rows | pass | 0 | 0 |  |
 | google_flights | coverage | pass | 1.0 | >=0.95 | 97 of 97 found |
 | google_flights | duplicates | pass | 0 | 0 |  |
-| google_flights | price_range | pass | 0 | 0 | min 50, max 770; allowed 10 to 10000 |
+| google_flights | price_range | pass | 0 | 0 | min 50, max 1246; allowed 10 to 10000 |
 | google_flights | row_count | pass | 97 | within 20% of 95 | +2.1% against the trailing median |
 | google_flights | median_price | pass | 119.0 | within 25% of 116.25 | +2.4% against the trailing median |
 | google_flights | snapshot_gap | pass | 0 | 0 |  |
