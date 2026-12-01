@@ -4,8 +4,15 @@ Latest check: 2026-12-01
 
 | Source | Check | Status | Value | Expected | Detail |
 |---|---|---|---|---|---|
-| google_flights | scrape | fail |  |  | 5 Google searches failed in a row and none has worked |
-| google_flights | data_present | fail | 0 | >0 | no fares for this date |
+| google_flights | data_present | pass | 93 | >0 |  |
+| google_flights | columns | pass |  |  |  |
+| google_flights | invalid_rows | pass | 0 | 0 |  |
+| google_flights | coverage | pass | 1.0 | >=0.95 | 93 of 93 found |
+| google_flights | duplicates | pass | 0 | 0 |  |
+| google_flights | price_range | pass | 0 | 0 | min 50, max 770; allowed 10 to 10000 |
+| google_flights | row_count | pass | 93 | within 20% of 95.5 | -2.6% against the trailing median |
+| google_flights | median_price | pass | 123.0 | within 25% of 117.25 | +4.9% against the trailing median |
+| google_flights | snapshot_gap | pass | 0 | 0 |  |
 
 ## Last 30 days
 
