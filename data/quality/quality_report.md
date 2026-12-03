@@ -11,14 +11,14 @@ Latest check: 2026-12-03
 | eurostat | invalid_values | pass | 0 | 0 |  |
 | eurostat | latest_period | pass | 2 | <=2 months old | newest month is 2026-10 |
 | eurostat | latest_change | pass | 0.133 | <0.4 | largest latest-month move, CP07332 I25 |
-| google_flights | data_present | pass | 88 | >0 |  |
+| google_flights | data_present | pass | 98 | >0 |  |
 | google_flights | columns | pass |  |  |  |
 | google_flights | invalid_rows | pass | 0 | 0 |  |
-| google_flights | coverage | warn | 0.898 | >=0.95 | 88 of 98 found; missing FRA-BER-2026-12-04, FRA-BER-2027-01-14, FRA-BER-2027-01-22, FRA-JFK-2026-12-15, FRA-LHR-2027-01-07, +5 more |
+| google_flights | coverage | pass | 1.0 | >=0.95 | 98 of 98 found |
 | google_flights | duplicates | pass | 0 | 0 |  |
-| google_flights | price_range | pass | 0 | 0 | min 60, max 798; allowed 10 to 10000 |
-| google_flights | row_count | pass | 88 | within 20% of 95 | -7.4% against the trailing median |
-| google_flights | median_price | pass | 116.5 | within 25% of 119 | -2.1% against the trailing median |
+| google_flights | price_range | pass | 0 | 0 | min 59, max 798; allowed 10 to 10000 |
+| google_flights | row_count | pass | 98 | within 20% of 95 | +3.2% against the trailing median |
+| google_flights | median_price | pass | 122.5 | within 25% of 119 | +2.9% against the trailing median |
 | google_flights | snapshot_gap | pass | 0 | 0 |  |
 | ryanair | data_present | pass | 4303 | >0 |  |
 | ryanair | columns | pass |  |  |  |
