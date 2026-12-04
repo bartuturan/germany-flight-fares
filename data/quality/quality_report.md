@@ -18,7 +18,7 @@ Latest check: 2026-12-04
 | google_flights | duplicates | pass | 0 | 0 |  |
 | google_flights | price_range | pass | 0 | 0 | min 59, max 831; allowed 10 to 10000 |
 | google_flights | row_count | pass | 98 | within 20% of 95 | +3.2% against the trailing median |
-| google_flights | median_price | pass | 123.0 | within 25% of 119 | +3.4% against the trailing median |
+| google_flights | median_price | pass | 119.5 | within 25% of 119 | +0.4% against the trailing median |
 | google_flights | snapshot_gap | pass | 0 | 0 |  |
 | ryanair | data_present | pass | 4302 | >0 |  |
 | ryanair | columns | pass |  |  |  |
