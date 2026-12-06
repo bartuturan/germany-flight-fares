@@ -1488,3 +1488,12 @@ date,source,check,status,value,expected,detail,checked_at,run
 2026-12-05,wizzair,row_count,pass,2440,within 20% of 2646.5,-7.8% against the trailing median,2026-12-05T14:58:26Z,2026-12-05T1420Z
 2026-12-05,wizzair,median_price,pass,65.99,within 25% of 76.44,-13.7% against the trailing median,2026-12-05T14:58:26Z,2026-12-05T1420Z
 2026-12-05,wizzair,snapshot_gap,pass,0,0,,2026-12-05T14:58:26Z,2026-12-05T1420Z
+2026-12-06,google_flights,data_present,pass,96,>0,,2026-12-06T02:32:54Z,2026-12-06T0219Z
+2026-12-06,google_flights,columns,pass,,,,2026-12-06T02:32:54Z,2026-12-06T0219Z
+2026-12-06,google_flights,invalid_rows,pass,0,0,,2026-12-06T02:32:54Z,2026-12-06T0219Z
+2026-12-06,google_flights,coverage,pass,1.0,>=0.95,96 of 96 found,2026-12-06T02:32:54Z,2026-12-06T0219Z
+2026-12-06,google_flights,duplicates,pass,0,0,,2026-12-06T02:32:54Z,2026-12-06T0219Z
+2026-12-06,google_flights,price_range,pass,0,0,"min 59, max 889; allowed 10 to 10000",2026-12-06T02:32:54Z,2026-12-06T0219Z
+2026-12-06,google_flights,row_count,pass,96,within 20% of 96,+0.0% against the trailing median,2026-12-06T02:32:54Z,2026-12-06T0219Z
+2026-12-06,google_flights,median_price,pass,119.5,within 25% of 119.75,-0.2% against the trailing median,2026-12-06T02:32:54Z,2026-12-06T0219Z
+2026-12-06,google_flights,snapshot_gap,pass,0,0,,2026-12-06T02:32:54Z,2026-12-06T0219Z
