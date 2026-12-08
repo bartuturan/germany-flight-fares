@@ -1592,3 +1592,12 @@ date,source,check,status,value,expected,detail,checked_at,run
 2026-12-08,google_flights,row_count,pass,92,within 20% of 96.5,-4.7% against the trailing median,2026-12-08T03:14:03Z,2026-12-08T0302Z
 2026-12-08,google_flights,median_price,pass,116.5,within 25% of 119.75,-2.7% against the trailing median,2026-12-08T03:14:03Z,2026-12-08T0302Z
 2026-12-08,google_flights,snapshot_gap,pass,0,0,,2026-12-08T03:14:03Z,2026-12-08T0302Z
+2026-12-08,google_flights,data_present,pass,92,>0,,2026-12-08T07:20:24Z,2026-12-08T0706Z
+2026-12-08,google_flights,columns,pass,,,,2026-12-08T07:20:24Z,2026-12-08T0706Z
+2026-12-08,google_flights,invalid_rows,pass,0,0,,2026-12-08T07:20:24Z,2026-12-08T0706Z
+2026-12-08,google_flights,coverage,pass,1.0,>=0.95,92 of 92 found,2026-12-08T07:20:24Z,2026-12-08T0706Z
+2026-12-08,google_flights,duplicates,pass,0,0,,2026-12-08T07:20:24Z,2026-12-08T0706Z
+2026-12-08,google_flights,price_range,pass,0,0,"min 59, max 889; allowed 10 to 10000",2026-12-08T07:20:24Z,2026-12-08T0706Z
+2026-12-08,google_flights,row_count,pass,92,within 20% of 96.5,-4.7% against the trailing median,2026-12-08T07:20:24Z,2026-12-08T0706Z
+2026-12-08,google_flights,median_price,pass,120.0,within 25% of 119.75,+0.2% against the trailing median,2026-12-08T07:20:24Z,2026-12-08T0706Z
+2026-12-08,google_flights,snapshot_gap,pass,0,0,,2026-12-08T07:20:24Z,2026-12-08T0706Z
