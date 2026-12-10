@@ -11,7 +11,7 @@ Latest check: 2026-12-10
 | google_flights | duplicates | pass | 0 | 0 |  |
 | google_flights | price_range | pass | 0 | 0 | min 59, max 912; allowed 10 to 10000 |
 | google_flights | row_count | pass | 92 | within 20% of 95.5 | -3.7% against the trailing median |
-| google_flights | median_price | pass | 118.0 | within 25% of 119.75 | -1.5% against the trailing median |
+| google_flights | median_price | pass | 120.5 | within 25% of 119.75 | +0.6% against the trailing median |
 | google_flights | snapshot_gap | pass | 0 | 0 |  |
 
 ## Last 30 days
