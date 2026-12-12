@@ -1,36 +1,18 @@
 # Data quality
 
-Latest check: 2026-12-11
+Latest check: 2026-12-12
 
 | Source | Check | Status | Value | Expected | Detail |
 |---|---|---|---|---|---|
-| eurostat | data_present | pass | 1312 | >0 |  |
-| eurostat | series_present | pass | 6 | 6 |  |
-| eurostat | row_count | pass | 1312 | >=1312 |  |
-| eurostat | missing_months | pass | 0 | 0 |  |
-| eurostat | invalid_values | pass | 0 | 0 |  |
-| eurostat | latest_period | pass | 2 | <=2 months old | newest month is 2026-10 |
-| eurostat | latest_change | pass | 0.133 | <0.4 | largest latest-month move, CP07332 I25 |
-| google_flights | scrape | fail |  |  | Google returned a page with no flight data |
-| google_flights | data_present | fail | 0 | >0 | no fares for this date |
-| ryanair | data_present | pass | 4196 | >0 |  |
-| ryanair | columns | pass |  |  |  |
-| ryanair | invalid_rows | pass | 0 | 0 |  |
-| ryanair | coverage | pass | 1.0 | >=0.95 | 98 of 98 found |
-| ryanair | duplicates | pass | 0 | 0 |  |
-| ryanair | price_range | pass | 0 | 0 | min 14.99, max 538.99; allowed 1 to 1000 |
-| ryanair | row_count | pass | 4196 | within 20% of 4236 | -0.9% against the trailing median |
-| ryanair | median_price | pass | 70.99 | within 25% of 75.975 | -6.6% against the trailing median |
-| ryanair | snapshot_gap | pass | 0 | 0 |  |
-| wizzair | data_present | pass | 2413 | >0 |  |
-| wizzair | columns | pass |  |  |  |
-| wizzair | invalid_rows | pass | 0 | 0 |  |
-| wizzair | coverage | pass | 0.971 | >=0.85 | 68 of 70 found; missing FDH-0, FDH-1 |
-| wizzair | duplicates | pass | 0 | 0 |  |
-| wizzair | price_range | pass | 0 | 0 | min 18.89, max 449.99; allowed 5 to 1000 |
-| wizzair | row_count | pass | 2413 | within 20% of 2471.5 | -2.4% against the trailing median |
-| wizzair | median_price | pass | 51.29 | within 25% of 65.99 | -22.3% against the trailing median |
-| wizzair | snapshot_gap | pass | 0 | 0 |  |
+| google_flights | data_present | pass | 95 | >0 |  |
+| google_flights | columns | pass |  |  |  |
+| google_flights | invalid_rows | pass | 0 | 0 |  |
+| google_flights | coverage | pass | 1.0 | >=0.95 | 95 of 95 found |
+| google_flights | duplicates | pass | 0 | 0 |  |
+| google_flights | price_range | pass | 0 | 0 | min 59, max 782; allowed 10 to 10000 |
+| google_flights | row_count | pass | 95 | within 20% of 95 | +0.0% against the trailing median |
+| google_flights | median_price | pass | 123.0 | within 25% of 119.75 | +2.7% against the trailing median |
+| google_flights | snapshot_gap | pass | 0 | 0 |  |
 
 ## Last 30 days
 
@@ -38,6 +20,7 @@ Each cell is the worst result that day, with warning and failure counts.
 
 | Date | eurostat | google_flights | ryanair | wizzair |
 |---|---|---|---|---|
+| 2026-12-12 | not checked | pass | not checked | not checked |
 | 2026-12-11 | pass | fail (0 warn, 2 fail) | pass | pass |
 | 2026-12-10 | pass | pass | pass | pass |
 | 2026-12-09 | pass | pass | pass | pass |
@@ -67,4 +50,3 @@ Each cell is the worst result that day, with warning and failure counts.
 | 2026-11-15 | pass | pass | warn (1 warn, 0 fail) | not checked |
 | 2026-11-14 | pass | pass | warn (1 warn, 0 fail) | not checked |
 | 2026-11-13 | pass | pass | warn (1 warn, 0 fail) | not checked |
-| 2026-11-12 | pass | pass | pass | not checked |
