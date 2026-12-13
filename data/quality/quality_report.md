@@ -4,8 +4,15 @@ Latest check: 2026-12-13
 
 | Source | Check | Status | Value | Expected | Detail |
 |---|---|---|---|---|---|
-| google_flights | scrape | fail |  |  | Google returned a page with no flight data |
-| google_flights | data_present | fail | 0 | >0 | no fares for this date |
+| google_flights | data_present | pass | 95 | >0 |  |
+| google_flights | columns | pass |  |  |  |
+| google_flights | invalid_rows | pass | 0 | 0 |  |
+| google_flights | coverage | pass | 1.0 | >=0.95 | 95 of 95 found |
+| google_flights | duplicates | pass | 0 | 0 |  |
+| google_flights | price_range | pass | 0 | 0 | min 59, max 782; allowed 10 to 10000 |
+| google_flights | row_count | pass | 95 | within 20% of 95 | +0.0% against the trailing median |
+| google_flights | median_price | pass | 119.0 | within 25% of 120 | -0.8% against the trailing median |
+| google_flights | snapshot_gap | pass | 0 | 0 |  |
 
 ## Last 30 days
 
