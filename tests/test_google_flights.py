@@ -18,6 +18,8 @@ CONFIG = {
     "delay_seconds": 0,
     "passes": 3,
     "pass_cooldown_seconds": 90,
+    "blocked_retries": 2,
+    "blocked_cooldown_seconds": 60,
     "max_consecutive_failures": 2,
     "time_budget_minutes": 25,
 }
@@ -397,3 +399,43 @@ def test_error_response_reports_google_error_code():
     html = """<script class="ds:1">AF_initDataCallback({key: 'ds:1',  data:[13,null,[["type.googleapis.com/travel.frontend.flights.ErrorResponse",[[null]]]]],errorHasStatus: true,});</script>"""
     with pytest.raises(SearchFailed, match=r"error \(code 13\)"):
         google_flights.parse_html(html)
+
+
+NO_DATA = google_flights.NoFlightData("Google returned a page with no flight data")
+
+
+def test_a_page_with_no_data_is_tried_again_after_a_pause():
+    first = TODAY + timedelta(days=1)
+    run_search = scripted({first: [NO_DATA, NO_DATA]})
+    sleeps = []
+
+    rows, _ = google_flights.collect(ONE_ROUTE, TODAY, run_search=run_search, sleep=sleeps.append)
+
+    assert len(rows) == 2
+    assert [call[2] for call in run_search.calls][:3] == [first, first, first]
+    assert sleeps.count(60) == 2
+
+
+def test_a_page_with_no_data_that_keeps_coming_stops_the_run_after_the_retries():
+    run_search = lambda *args: (_ for _ in ()).throw(NO_DATA)
+    calls = []
+
+    def counting(*args):
+        calls.append(args)
+        return run_search(*args)
+
+    with pytest.raises(SourceFailed, match="no flight data"):
+        google_flights.collect(CONFIG, TODAY, run_search=counting, sleep=no_sleep)
+    assert len(calls) == 3  # the first try and two retries
+
+
+def test_the_consent_page_is_not_retried():
+    calls = []
+
+    def run_search(*args):
+        calls.append(args)
+        raise google_flights.Blocked("Google returned its consent page")
+
+    with pytest.raises(SourceFailed, match="consent"):
+        google_flights.collect(CONFIG, TODAY, run_search=run_search, sleep=no_sleep)
+    assert len(calls) == 1

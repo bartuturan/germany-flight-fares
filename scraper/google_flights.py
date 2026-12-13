@@ -27,6 +27,11 @@ class Blocked(Exception):
     """Google returned a page with no flight results, such as a consent or bot check."""
 
 
+class NoFlightData(Blocked):
+    """A page with no results and no consent notice. Google also serves it for a short while to
+    requests that are otherwise fine, so unlike the consent page it is worth trying again."""
+
+
 class SearchFailed(Exception):
     """Google's response had no usable fare. This is often temporary."""
 
@@ -120,7 +125,7 @@ def parse_html(html):
     if script is None:
         if "consent.google" in html:
             raise Blocked("Google returned its consent page")
-        raise Blocked("Google returned a page with no flight data")
+        raise NoFlightData("Google returned a page with no flight data")
     data = script.text().split("data:", 1)[1].rsplit(",", 1)[0]
     if data.endswith("errorHasStatus: true"):
         code = re.match(r"\[(\d+),", data)
@@ -206,11 +211,30 @@ def _build_result(searches, found, currency, today):
     return rows, all_itineraries
 
 
+def _search_with_retries(run_search, args, config, sleep):
+    """Runs one search, waiting and trying again when Google answers with a page with no data."""
+    for retry in range(config["blocked_retries"] + 1):
+        try:
+            return run_search(*args)
+        except NoFlightData as exc:
+            if retry == config["blocked_retries"]:
+                raise
+            log.warning(
+                "google_flights: %s, trying again in %ss (%d of %d)",
+                exc,
+                config["blocked_cooldown_seconds"],
+                retry + 1,
+                config["blocked_retries"],
+            )
+            sleep(config["blocked_cooldown_seconds"])
+
+
 def collect(config, today, run_search=None, sleep=time.sleep, clock=time.monotonic):
     """Returns the cheapest fare per search, and every itinerary that was on offer.
 
     Google's errors come in waves, so a failed search is tried again in a later pass, after a
-    pause, instead of straight away. If the run is blocked or runs out of time, it raises
+    pause, instead of straight away. A page with no flight data is tried again at once, after a
+    shorter pause, and only if that keeps happening is the run stopped. If the run is blocked or runs out of time, it raises
     SourceFailed with what it collected attached, so that can still be saved.
     """
     started = clock()
@@ -240,7 +264,9 @@ def collect(config, today, run_search=None, sleep=time.sleep, clock=time.monoton
             origin, destination = route.split("-")
             requests += 1
             try:
-                found[key] = run_search(origin, destination, date, config["currency"])
+                found[key] = _search_with_retries(
+                    run_search, (origin, destination, date, config["currency"]), config, sleep
+                )
                 consecutive = 0
             except Blocked as exc:
                 stopped = str(exc)

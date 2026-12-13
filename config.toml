@@ -54,6 +54,11 @@ delay_seconds = 6.0
 # pause, up to this many passes in total.
 passes = 3
 pass_cooldown_seconds = 90.0
+# Google sometimes answers with a page that has no flight data, and then gives results again a
+# little later. Try the same search again this many times, after this pause, before giving up on
+# the run. The consent page is not retried.
+blocked_retries = 2
+blocked_cooldown_seconds = 60.0
 # Give up early only if this many searches fail in a row before any has worked, which looks like
 # a block. After that a bad stretch doesn't stop the run, and what it collected is kept.
 max_consecutive_failures = 5
