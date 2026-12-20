@@ -2150,6 +2150,8 @@ date,source,check,status,value,expected,detail,checked_at,run
 2026-12-20,eurostat,latest_change,pass,0.095,<0.4,"largest latest-month move, CP07332 I25",2026-12-20T11:13:25Z,2026-12-20T1049Z
 2026-12-20,google_flights,scrape,fail,,,5 Google searches failed in a row and none has worked,2026-12-20T11:13:25Z,2026-12-20T1049Z
 2026-12-20,google_flights,data_present,fail,0,>0,no fares for this date,2026-12-20T11:13:25Z,2026-12-20T1049Z
+2026-12-20,google_flights,scrape,fail,,,5 Google searches failed in a row and none has worked,2026-12-20T17:51:34Z,2026-12-20T1750Z
+2026-12-20,google_flights,data_present,fail,0,>0,no fares for this date,2026-12-20T17:51:34Z,2026-12-20T1750Z
 2026-12-20,ryanair,data_present,pass,3881,>0,,2026-12-20T11:13:25Z,2026-12-20T1049Z
 2026-12-20,ryanair,columns,pass,,,,2026-12-20T11:13:25Z,2026-12-20T1049Z
 2026-12-20,ryanair,invalid_rows,pass,0,0,,2026-12-20T11:13:25Z,2026-12-20T1049Z
