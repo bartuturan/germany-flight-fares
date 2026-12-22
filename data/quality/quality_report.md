@@ -11,8 +11,15 @@ Latest check: 2026-12-22
 | eurostat | invalid_values | pass | 0 | 0 |  |
 | eurostat | latest_period | pass | 1 | <=2 months old | newest month is 2026-11 |
 | eurostat | latest_change | pass | 0.095 | <0.4 | largest latest-month move, CP07332 I25 |
-| google_flights | scrape | fail |  |  | 5 Google searches failed in a row and none has worked |
-| google_flights | data_present | fail | 0 | >0 | no fares for this date |
+| google_flights | data_present | pass | 94 | >0 |  |
+| google_flights | columns | pass |  |  |  |
+| google_flights | invalid_rows | pass | 0 | 0 |  |
+| google_flights | coverage | pass | 1.0 | >=0.95 | 94 of 94 found |
+| google_flights | duplicates | pass | 0 | 0 |  |
+| google_flights | price_range | pass | 0 | 0 | min 59, max 892; allowed 10 to 10000 |
+| google_flights | row_count | pass | 94 | within 20% of 93.5 | +0.5% against the trailing median |
+| google_flights | median_price | pass | 113.0 | within 25% of 115.25 | -2.0% against the trailing median |
+| google_flights | snapshot_gap | warn | 2 | 0 | last snapshot 2026-12-19 |
 | ryanair | data_present | pass | 3827 | >0 |  |
 | ryanair | columns | pass |  |  |  |
 | ryanair | invalid_rows | pass | 0 | 0 |  |
@@ -38,7 +45,7 @@ Each cell is the worst result that day, with warning and failure counts.
 
 | Date | eurostat | google_flights | ryanair | wizzair |
 |---|---|---|---|---|
-| 2026-12-22 | pass | fail (0 warn, 4 fail) | pass | pass |
+| 2026-12-22 | pass | fail (1 warn, 4 fail) | pass | pass |
 | 2026-12-21 | pass | fail (0 warn, 6 fail) | pass | pass |
 | 2026-12-20 | pass | fail (0 warn, 4 fail) | pass | pass |
 | 2026-12-19 | pass | fail (1 warn, 6 fail) | pass | pass |
