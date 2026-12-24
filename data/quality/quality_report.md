@@ -11,8 +11,15 @@ Latest check: 2026-12-24
 | eurostat | invalid_values | pass | 0 | 0 |  |
 | eurostat | latest_period | pass | 1 | <=2 months old | newest month is 2026-11 |
 | eurostat | latest_change | pass | 0.095 | <0.4 | largest latest-month move, CP07332 I25 |
-| google_flights | scrape | fail |  |  | 5 Google searches failed in a row and none has worked |
-| google_flights | data_present | fail | 0 | >0 | no fares for this date |
+| google_flights | data_present | pass | 92 | >0 |  |
+| google_flights | columns | pass |  |  |  |
+| google_flights | invalid_rows | pass | 0 | 0 |  |
+| google_flights | coverage | pass | 1.0 | >=0.95 | 92 of 92 found |
+| google_flights | duplicates | pass | 0 | 0 |  |
+| google_flights | price_range | pass | 0 | 0 | min 59, max 832; allowed 10 to 10000 |
+| google_flights | row_count | pass | 92 | within 20% of 93.5 | -1.6% against the trailing median |
+| google_flights | median_price | pass | 112.0 | within 25% of 115 | -2.6% against the trailing median |
+| google_flights | snapshot_gap | pass | 0 | 0 |  |
 | ryanair | data_present | pass | 3848 | >0 |  |
 | ryanair | columns | pass |  |  |  |
 | ryanair | invalid_rows | pass | 0 | 0 |  |

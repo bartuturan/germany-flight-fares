@@ -2288,6 +2288,15 @@ date,source,check,status,value,expected,detail,checked_at,run
 2026-12-24,google_flights,data_present,fail,0,>0,no fares for this date,2026-12-24T01:27:10Z,2026-12-24T0126Z
 2026-12-24,google_flights,scrape,fail,,,5 Google searches failed in a row and none has worked,2026-12-24T12:51:54Z,2026-12-24T1225Z
 2026-12-24,google_flights,data_present,fail,0,>0,no fares for this date,2026-12-24T12:51:54Z,2026-12-24T1225Z
+2026-12-24,google_flights,data_present,pass,92,>0,,2026-12-24T19:51:21Z,2026-12-24T1934Z
+2026-12-24,google_flights,columns,pass,,,,2026-12-24T19:51:21Z,2026-12-24T1934Z
+2026-12-24,google_flights,invalid_rows,pass,0,0,,2026-12-24T19:51:21Z,2026-12-24T1934Z
+2026-12-24,google_flights,coverage,pass,1.0,>=0.95,92 of 92 found,2026-12-24T19:51:21Z,2026-12-24T1934Z
+2026-12-24,google_flights,duplicates,pass,0,0,,2026-12-24T19:51:21Z,2026-12-24T1934Z
+2026-12-24,google_flights,price_range,pass,0,0,"min 59, max 832; allowed 10 to 10000",2026-12-24T19:51:21Z,2026-12-24T1934Z
+2026-12-24,google_flights,row_count,pass,92,within 20% of 93.5,-1.6% against the trailing median,2026-12-24T19:51:21Z,2026-12-24T1934Z
+2026-12-24,google_flights,median_price,pass,112.0,within 25% of 115,-2.6% against the trailing median,2026-12-24T19:51:21Z,2026-12-24T1934Z
+2026-12-24,google_flights,snapshot_gap,pass,0,0,,2026-12-24T19:51:21Z,2026-12-24T1934Z
 2026-12-24,ryanair,data_present,pass,3848,>0,,2026-12-24T12:51:54Z,2026-12-24T1225Z
 2026-12-24,ryanair,columns,pass,,,,2026-12-24T12:51:54Z,2026-12-24T1225Z
 2026-12-24,ryanair,invalid_rows,pass,0,0,,2026-12-24T12:51:54Z,2026-12-24T1225Z
