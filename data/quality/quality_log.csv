@@ -2488,6 +2488,8 @@ date,source,check,status,value,expected,detail,checked_at,run
 2026-12-30,google_flights,data_present,fail,0,>0,no fares for this date,2026-12-30T01:53:21Z,2026-12-30T0151Z
 2026-12-30,google_flights,scrape,fail,,,Google returned a page with no flight data,2026-12-30T13:14:07Z,2026-12-30T1249Z
 2026-12-30,google_flights,data_present,fail,0,>0,no fares for this date,2026-12-30T13:14:07Z,2026-12-30T1249Z
+2026-12-30,google_flights,scrape,fail,,,5 Google searches failed in a row and none has worked,2026-12-30T20:18:50Z,2026-12-30T2018Z
+2026-12-30,google_flights,data_present,fail,0,>0,no fares for this date,2026-12-30T20:18:50Z,2026-12-30T2018Z
 2026-12-30,ryanair,data_present,pass,3834,>0,,2026-12-30T13:14:07Z,2026-12-30T1249Z
 2026-12-30,ryanair,columns,pass,,,,2026-12-30T13:14:07Z,2026-12-30T1249Z
 2026-12-30,ryanair,invalid_rows,pass,0,0,,2026-12-30T13:14:07Z,2026-12-30T1249Z
