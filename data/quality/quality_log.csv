@@ -2508,5 +2508,32 @@ date,source,check,status,value,expected,detail,checked_at,run
 2026-12-30,wizzair,row_count,pass,2625,within 20% of 2562,+2.5% against the trailing median,2026-12-30T13:14:07Z,2026-12-30T1249Z
 2026-12-30,wizzair,median_price,pass,35.99,within 25% of 40.215,-10.5% against the trailing median,2026-12-30T13:14:07Z,2026-12-30T1249Z
 2026-12-30,wizzair,snapshot_gap,pass,0,0,,2026-12-30T13:14:07Z,2026-12-30T1249Z
+2026-12-31,eurostat,data_present,pass,1318,>0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,eurostat,series_present,pass,6,6,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,eurostat,row_count,pass,1318,>=1318,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,eurostat,missing_months,pass,0,0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,eurostat,invalid_values,pass,0,0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,eurostat,latest_period,pass,1,<=2 months old,newest month is 2026-11,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,eurostat,latest_change,pass,0.095,<0.4,"largest latest-month move, CP07332 I25",2026-12-31T13:27:39Z,2026-12-31T1304Z
 2026-12-31,google_flights,scrape,fail,,,Google returned a page with no flight data,2026-12-31T01:44:23Z,2026-12-31T0142Z
 2026-12-31,google_flights,data_present,fail,0,>0,no fares for this date,2026-12-31T01:44:23Z,2026-12-31T0142Z
+2026-12-31,google_flights,scrape,fail,,,5 Google searches failed in a row and none has worked,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,google_flights,data_present,fail,0,>0,no fares for this date,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,ryanair,data_present,pass,3859,>0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,ryanair,columns,pass,,,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,ryanair,invalid_rows,pass,0,0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,ryanair,coverage,pass,1.0,>=0.95,98 of 98 found,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,ryanair,duplicates,pass,0,0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,ryanair,price_range,pass,0,0,"min 14.99, max 426.99; allowed 1 to 1000",2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,ryanair,row_count,pass,3859,within 20% of 3846,+0.3% against the trailing median,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,ryanair,median_price,pass,50.63,within 25% of 49.66,+2.0% against the trailing median,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,ryanair,snapshot_gap,pass,0,0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,wizzair,data_present,pass,2623,>0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,wizzair,columns,pass,,,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,wizzair,invalid_rows,pass,0,0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,wizzair,coverage,pass,1.0,>=0.85,70 of 70 found,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,wizzair,duplicates,pass,0,0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,wizzair,price_range,pass,0,0,"min 13.43, max 179.99; allowed 5 to 1000",2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,wizzair,row_count,pass,2623,within 20% of 2591.5,+1.2% against the trailing median,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,wizzair,median_price,pass,35.99,within 25% of 39.99,-10.0% against the trailing median,2026-12-31T13:27:39Z,2026-12-31T1304Z
+2026-12-31,wizzair,snapshot_gap,pass,0,0,,2026-12-31T13:27:39Z,2026-12-31T1304Z
