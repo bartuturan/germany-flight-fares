@@ -38,7 +38,7 @@ Each cell is the worst result that day, with warning and failure counts.
 
 | Date | eurostat | google_flights | ryanair | wizzair |
 |---|---|---|---|---|
-| 2027-01-01 | pass | fail (0 warn, 4 fail) | pass | pass |
+| 2027-01-01 | pass | fail (0 warn, 6 fail) | pass | pass |
 | 2026-12-31 | pass | fail (0 warn, 6 fail) | pass | pass |
 | 2026-12-30 | pass | fail (0 warn, 6 fail) | pass | pass |
 | 2026-12-29 | pass | fail (0 warn, 6 fail) | pass | pass |
