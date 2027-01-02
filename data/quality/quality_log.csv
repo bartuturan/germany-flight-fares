@@ -2570,3 +2570,5 @@ date,source,check,status,value,expected,detail,checked_at,run
 2027-01-01,wizzair,row_count,pass,2641,within 20% of 2602.5,+1.5% against the trailing median,2027-01-01T14:02:10Z,2027-01-01T1338Z
 2027-01-01,wizzair,median_price,pass,39.99,within 25% of 39.99,+0.0% against the trailing median,2027-01-01T14:02:10Z,2027-01-01T1338Z
 2027-01-01,wizzair,snapshot_gap,pass,0,0,,2027-01-01T14:02:10Z,2027-01-01T1338Z
+2027-01-02,google_flights,scrape,fail,,,5 Google searches failed in a row and none has worked,2027-01-02T01:58:51Z,2027-01-02T0158Z
+2027-01-02,google_flights,data_present,fail,0,>0,no fares for this date,2027-01-02T01:58:51Z,2027-01-02T0158Z
